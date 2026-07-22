@@ -1,0 +1,23 @@
+# Data Engineering
+pandas
+beautifulsoup4
+playwright
+openpyxl
+schedule
+rapidfuzz
+
+# AI & NLP
+transformers
+torch
+scipy
+
+# API & Backend (For later)
+fastapi
+uvicorn
+python-multipart
+
+# Utilities
+requests
+python-dotenv
+aiogram
+google-generativeai

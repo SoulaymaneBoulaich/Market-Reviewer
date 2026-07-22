@@ -1,0 +1,95 @@
+{
+    "metadata": {
+        "market": "Morocco",
+        "last_updated": "2026-04-24",
+        "currency": "MAD"
+    },
+    "price_sensitivity": {
+        "budget": 500,
+        "mid_range": 2500,
+        "premium": 8000,
+        "luxury": 20000
+    },
+    "categories": {
+        "fashion_streetwear": {
+            "display_name": "Gen Z Streetwear",
+            "demand": 0.95,
+            "competition": 0.9,
+            "best_platforms": ["Instagram", "TikTok", "Local Brand Sites"],
+            "trending_items": ["Baggy jeans", "Cargos", "Oversized hoodies"],
+            "alternatives": ["Graphic tees", "Sneaker cleaning kits", "Tote bags"],
+            "notes": "Very high engagement from youth. Mobile-first shopping is key."
+        },
+        "electronics_refurbished": {
+            "display_name": "Refurbished Electronics",
+            "demand": 0.85,
+            "competition": 0.7,
+            "best_platforms": ["Avito", "Jumia", "Facebook Marketplace"],
+            "trending_items": ["iPhone 12/13", "MacBooks", "Dell Latitudes"],
+            "alternatives": ["Screen protectors", "Fast chargers", "Laptop sleeves"],
+            "notes": "Consumers trust physical inspection; C2C is strong."
+        },
+        "beauty_skincare": {
+            "display_name": "Skincare & Cosmetics",
+            "demand": 0.88,
+            "competition": 0.8,
+            "best_platforms": ["Instagram", "Jumia", "Local Para-pharmacies"],
+            "trending_items": ["Organic oils", "Sunscreen", "Korean beauty products"],
+            "alternatives": ["Jade rollers", "Face masks", "Makeup brushes"],
+            "notes": "Influencer marketing is the primary driver."
+        },
+        "home_kitchen_appliances": {
+            "display_name": "Modern Kitchen Appliances",
+            "demand": 0.78,
+            "competition": 0.65,
+            "best_platforms": ["Jumia", "Electroplanet", "Facebook Marketplace"],
+            "trending_items": ["Air fryers", "Espresso machines", "Juicers"],
+            "alternatives": ["Silicon molds", "Recipe books", "Kitchen scales"],
+            "notes": "Health-conscious trends driving Air Fryer sales."
+        },
+        "automotive_accessories": {
+            "display_name": "Car Accessories",
+            "demand": 0.65,
+            "competition": 0.5,
+            "best_platforms": ["Avito", "Facebook Marketplace", "Physical souks"],
+            "trending_items": ["Dashcams", "Bluetooth transmitters", "Organizer bags"],
+            "alternatives": ["Microfiber cloths", "Phone mounts", "Car vacuum cleaners"],
+            "notes": "Practicality and organization are key selling points."
+        },
+        "smart_home": {
+            "display_name": "Smart Home Tech",
+            "demand": 0.55,
+            "competition": 0.45,
+            "best_platforms": ["Jumia", "Specialized tech stores"],
+            "trending_items": ["Smart bulbs", "Security cameras", "Smart plugs"],
+            "alternatives": ["LED strips", "WiFi repeaters", "Door sensors"],
+            "notes": "Growing niche among urban middle class."
+        }
+    },
+    "platforms": {
+        "Jumia": {
+            "reach": "National",
+            "trust_level": "High",
+            "fees": "Medium",
+            "best_for": ["New items", "Standard retail"]
+        },
+        "Avito": {
+            "reach": "National",
+            "trust_level": "Medium (Negotiation required)",
+            "fees": "Low",
+            "best_for": ["Classifieds", "High-ticket tech", "Used goods"]
+        },
+        "Instagram": {
+            "reach": "Social Graph",
+            "trust_level": "Brand-dependent",
+            "fees": "Direct",
+            "best_for": ["Fashion", "Beauty", "Lifestyle"]
+        },
+        "Facebook Marketplace": {
+            "reach": "Local",
+            "trust_level": "Low (Verify before buying)",
+            "fees": "None",
+            "best_for": ["High volume", "Furniture", "Auto"]
+        }
+    }
+}

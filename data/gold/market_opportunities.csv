@@ -1,0 +1,24 @@
+jumia_product_name,amazon_matched_name,jumia_price_mad,amazon_price_mad,price_gap_mad,savings_percentage,jumia_ai_score,match_confidence
+PLAY PS5,"9.26"" CARPLAY SCREEN FOR CAR, WIRELESS PORTABLE CAR PLAY SCREEN FOR APPLE CARPLAY & ANDROID AUTO, OTA UPDATES, BACKUP CAMERA, BLUETOOTH 5.0, MIRROR LINK, VOICE CONTROL, GPS NAVIGATION, FM",5800.0,7504.098000000001,"0     -2952.35
+1     -5682.85
+2      7918.90
+3      5532.60
+4      -420.99
+        ...   
+159        NaN
+160        NaN
+161        NaN
+162        NaN
+163        NaN
+Name: price_cleaned, Length: 164, dtype: float64","0      -50.9
+1      -98.0
+2      136.5
+3       95.4
+4       -7.3
+       ...  
+159      NaN
+160      NaN
+161      NaN
+162      NaN
+163      NaN
+Name: price_cleaned, Length: 164, dtype: float64%",0.7,66.7

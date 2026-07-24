@@ -1,6 +1,8 @@
+import os
 import sys
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Security, Depends, status
+from fastapi.security import APIKeyHeader
 from pydantic import BaseModel
 
 # Ensure engine path is accessible
@@ -16,6 +18,25 @@ app = FastAPI(
 
 engine = MoroccoDecisionEngine()
 
+# API Key Authentication Header
+API_KEY_HEADER = APIKeyHeader(name="X-API-Key", auto_error=False)
+
+
+def verify_api_key(api_key: str = Security(API_KEY_HEADER)):
+    """
+    Validates X-API-Key header against API_KEY environment variable.
+    """
+    require_auth = os.getenv("REQUIRE_AUTH", "false").lower() == "true"
+    expected_key = os.getenv("API_KEY")
+
+    if require_auth:
+        if not api_key or not expected_key or api_key != expected_key:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid or missing X-API-Key header."
+            )
+    return api_key
+
 
 class ProductAnalysisRequest(BaseModel):
     product_name: str
@@ -26,10 +47,15 @@ class ProductAnalysisRequest(BaseModel):
 
 @app.get("/health")
 def health_check():
-    return {"status": "healthy", "service": "Market Reviewer API", "version": "1.0.0"}
+    return {
+        "status": "healthy",
+        "service": "Market Reviewer API",
+        "version": "1.0.0",
+        "auth_enabled": os.getenv("REQUIRE_AUTH", "false").lower() == "true"
+    }
 
 
-@app.post("/api/v1/analyze")
+@app.post("/api/v1/analyze", dependencies=[Depends(verify_api_key)])
 def analyze_product(request: ProductAnalysisRequest):
     try:
         results = engine.analyze_product(
@@ -43,7 +69,7 @@ def analyze_product(request: ProductAnalysisRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.get("/api/v1/categories")
+@app.get("/api/v1/categories", dependencies=[Depends(verify_api_key)])
 def get_categories():
     categories = list(engine.category_intelligence.keys())
     return {"status": "success", "categories": categories}

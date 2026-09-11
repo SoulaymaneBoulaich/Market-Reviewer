@@ -30,10 +30,14 @@ class UniversalScraper:
             
             print(f"Scraping {site_name}: {url}")
             try:
-                await page.goto(url, wait_until="networkidle", timeout=60000)
+                await page.goto(url, wait_until="domcontentloaded", timeout=20000)
+                await asyncio.sleep(2) # Give dynamic items a moment to render
                 
                 # Wait for products to load
-                await page.wait_for_selector(selectors['container'], timeout=10000)
+                try:
+                    await page.wait_for_selector(selectors['container'], timeout=8000)
+                except Exception:
+                    print(f"[{site_name}] Container selector wait timed out, attempting direct extraction...")
                 
                 products = await page.query_selector_all(selectors['container'])
                 results = []
@@ -64,7 +68,7 @@ class UniversalScraper:
                 return results
                 
             except Exception as e:
-                print(f"Error scraping {site_name}: {e}")
+                print(f"Notice during {site_name} scraping: {e}")
                 return []
             finally:
                 await browser.close()
